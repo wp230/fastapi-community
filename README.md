@@ -106,6 +106,12 @@ python -m uvicorn app.main:app --host 127.0.0.1 --port 8001
 | 저장소 | [repositories](app/repositories)에서 SQLAlchemy 조회 및 변경, 검색과 페이지 처리 |
 | 데이터 | [models](app/models/post.py)에서 연관관계와 삭제 정책 정의. [database.py](app/database.py)에서 요청별 세션과 SQLite 외래키 설정 |
 
+### 전체 서비스 흐름
+
+[![세션 확인부터 로그인, 게시글과 댓글 조회·변경, 로그아웃까지의 요청 흐름](docs/diagrams/service-flow.png)](docs/diagrams/service-flow.png)
+
+[전체 서비스 흐름 · draw.io 원본](docs/diagrams/service-flow.drawio)
+
 ### 연관관계
 
 ~~~mermaid
@@ -173,16 +179,9 @@ sequenceDiagram
 
 ### 게시글 상태
 
-~~~mermaid
-stateDiagram-v2
-    [*] --> Private : 저장
-    Private --> Public : 작성자 공개
-    Public --> Private : 작성자 비공개
-    Public --> [*] : 삭제
-    Private --> [*] : 삭제
-    state "비공개" as Private
-    state "회원 공개" as Public
-~~~
+[![비공개 저장, 회원 공개 전환, 작성자 권한 검사와 삭제 시 댓글 처리 흐름](docs/diagrams/post-flow.png)](docs/diagrams/post-flow.png)
+
+[게시글 상태 · draw.io 원본](docs/diagrams/post-flow.drawio)
 
 비공개 전환은 글의 공개 여부만 바꾸고 댓글을 보존합니다. 댓글 생성·수정·삭제는 글이 공개된 동안만 가능합니다. 조회 조건은 목록 건수를 세기 전부터 적용합니다.
 
