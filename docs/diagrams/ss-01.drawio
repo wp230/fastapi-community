@@ -1,87 +1,119 @@
 <?xml version='1.0' encoding='utf-8'?>
 <mxfile host="app.diagrams.net">
-  <diagram name="SS-01   /   로그인 요청에서 세션 만료까지" id="ss-01">
-    <mxGraphModel grid="0" page="1" pageWidth="1360" pageHeight="405" background="#111214">
+  <diagram name="SS-01   /   로그인 · 세션 확인 · 로그아웃" id="ss-01">
+    <mxGraphModel grid="0" page="1" pageWidth="1360" pageHeight="619" background="#111214">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="frame" value="" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=0;" parent="1" vertex="1">
-          <mxGeometry x="2.0" y="2.0" width="1356" height="401" as="geometry" />
+          <mxGeometry x="2.0" y="2.0" width="1356" height="615" as="geometry" />
         </mxCell>
-        <mxCell id="title" value="SS-01   /   로그인 요청에서 세션 만료까지" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=0;fontSize=25;" parent="1" vertex="1">
+        <mxCell id="title" value="SS-01   /   로그인 · 세션 확인 · 로그아웃" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=0;fontSize=25;" parent="1" vertex="1">
           <mxGeometry x="2.0" y="2.0" width="1356" height="64" as="geometry" />
         </mxCell>
-        <mxCell id="a" value="POST /login&#10;CSRF 검사" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=1;arcSize=50;absoluteArcSize=1;" parent="1" vertex="1">
-          <mxGeometry x="24.0" y="118.0" width="212" height="76" as="geometry" />
+        <mxCell id="a" value="POST /login&#10;아이디 · 비밀번호" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=parallelogram;perimeter=parallelogramPerimeter;size=0.13;fixedSize=0;" parent="1" vertex="1">
+          <mxGeometry x="9.0" y="115.0" width="242" height="84" as="geometry" />
         </mxCell>
-        <mxCell id="b" value="비밀번호&#10;일치?" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=rhombus;" parent="1" vertex="1">
-          <mxGeometry x="300.0" y="93.0" width="210" height="126" as="geometry" />
+        <mxCell id="b" value="CSRF 검사&#10;아이디로 조회" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="303.0" y="118.0" width="204" height="78" as="geometry" />
         </mxCell>
-        <mxCell id="c" value="세션 해시 저장&#10;8시간 만료 설정" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=1;arcSize=15;" parent="1" vertex="1">
-          <mxGeometry x="574.0" y="118.0" width="212" height="76" as="geometry" />
+        <mxCell id="c" value="SQLite · users&#10;비밀번호 해시" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=cylinder;boundedLbl=1;size=12;spacingTop=7;fillColor=#24272c;" parent="1" vertex="1">
+          <mxGeometry x="576.0" y="99.0" width="208" height="116" as="geometry" />
         </mxCell>
-        <mxCell id="d" value="sid 쿠키 발급&#10;303 → /posts" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=1;arcSize=15;" parent="1" vertex="1">
-          <mxGeometry x="849.0" y="118.0" width="212" height="76" as="geometry" />
+        <mxCell id="d" value="bcrypt&#10;검증 성공?" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=rhombus;" parent="1" vertex="1">
+          <mxGeometry x="848.0" y="92.0" width="214" height="130" as="geometry" />
         </mxCell>
-        <mxCell id="e" value="요청 시 세션&#10;유효?" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=rhombus;" parent="1" vertex="1">
-          <mxGeometry x="1125.0" y="93.0" width="210" height="126" as="geometry" />
+        <mxCell id="e" value="SQLite · sessions&#10;해시 · 만료 시각 저장" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=cylinder;boundedLbl=1;size=12;spacingTop=7;fillColor=#24272c;" parent="1" vertex="1">
+          <mxGeometry x="1126.0" y="99.0" width="208" height="116" as="geometry" />
         </mxCell>
-        <mxCell id="g" value="401 응답&#10;로그인 폼 표시" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=1;arcSize=15;" parent="1" vertex="1">
-          <mxGeometry x="299.0" y="284.0" width="212" height="76" as="geometry" />
+        <mxCell id="f" value="GET /posts&#10;sid 쿠키" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=parallelogram;perimeter=parallelogramPerimeter;size=0.13;fixedSize=0;" parent="1" vertex="1">
+          <mxGeometry x="9.0" y="290.0" width="242" height="84" as="geometry" />
         </mxCell>
-        <mxCell id="h" value="303 /login&#10;재인증 요청" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=1;arcSize=15;" parent="1" vertex="1">
-          <mxGeometry x="574.0" y="284.0" width="212" height="76" as="geometry" />
+        <mxCell id="g" value="SQLite · sessions&#10;users 연결 조회" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=cylinder;boundedLbl=1;size=12;spacingTop=7;fillColor=#24272c;" parent="1" vertex="1">
+          <mxGeometry x="301.0" y="274.0" width="208" height="116" as="geometry" />
         </mxCell>
-        <mxCell id="i" value="로그아웃 시&#10;세션과 쿠키 삭제" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=1;arcSize=15;" parent="1" vertex="1">
-          <mxGeometry x="849.0" y="284.0" width="212" height="76" as="geometry" />
+        <mxCell id="h" value="유효한&#10;세션인가요?" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=rhombus;" parent="1" vertex="1">
+          <mxGeometry x="573.0" y="267.0" width="214" height="130" as="geometry" />
         </mxCell>
-        <mxCell id="j" value="회원 확인&#10;커뮤니티 렌더링" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=1;arcSize=14;strokeWidth=2.8;fillColor=#26282c;fontSize=21;" parent="1" vertex="1">
-          <mxGeometry x="1124.0" y="284.0" width="212" height="76" as="geometry" />
+        <mxCell id="i" value="401 로그인 폼&#10;인증 실패 안내" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=document;size=0.18;spacingBottom=13;" parent="1" vertex="1">
+          <mxGeometry x="850.0" y="283.0" width="210" height="98" as="geometry" />
         </mxCell>
-        <mxCell id="e13" parent="1" source="a" target="b" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="j" value="sid 쿠키 발급&#10;303 → /posts" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=parallelogram;perimeter=parallelogramPerimeter;size=0.13;fixedSize=0;" parent="1" vertex="1">
+          <mxGeometry x="1109.0" y="290.0" width="242" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="k" value="POST /logout&#10;세션 · CSRF 검사" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=parallelogram;perimeter=parallelogramPerimeter;size=0.13;fixedSize=0;" parent="1" vertex="1">
+          <mxGeometry x="9.0" y="465.0" width="242" height="84" as="geometry" />
+        </mxCell>
+        <mxCell id="l" value="SQLite · sessions&#10;현재 세션 삭제" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=cylinder;boundedLbl=1;size=12;spacingTop=7;fillColor=#24272c;" parent="1" vertex="1">
+          <mxGeometry x="301.0" y="449.0" width="208" height="116" as="geometry" />
+        </mxCell>
+        <mxCell id="m" value="커뮤니티 화면&#10;공개 글 목록" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=document;size=0.18;spacingBottom=13;" parent="1" vertex="1">
+          <mxGeometry x="575.0" y="458.0" width="210" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="n" value="로그인 화면&#10;재인증 필요" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=document;size=0.18;spacingBottom=13;" parent="1" vertex="1">
+          <mxGeometry x="850.0" y="458.0" width="210" height="98" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" parent="1" source="a" target="b" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;exitX=0.935;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e14" parent="1" source="b" target="c" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="e19" parent="1" source="b" target="c" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="l15" value="예" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;strokeColor=none;fontSize=16;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="511.5" y="121.0" width="62" height="26" as="geometry" />
-        </mxCell>
-        <mxCell id="e16" parent="1" source="b" target="g" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="e20" parent="1" source="c" target="d" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="l17" value="아니요" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;strokeColor=none;fontSize=16;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="411.0" y="226.0" width="96" height="26" as="geometry" />
-        </mxCell>
-        <mxCell id="e18" parent="1" source="c" target="d" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="e21" parent="1" source="d" target="e" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e19" parent="1" source="d" target="e" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="l22" value="예" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;strokeColor=none;fontSize=16;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="1062.5" y="121.0" width="60" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e23" parent="1" source="d" target="i" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e20" parent="1" source="e" target="j" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="l24" value="아니요" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;strokeColor=none;fontSize=16;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="962.0" y="231.5" width="86" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e25" parent="1" source="e" target="j" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="l21" value="예" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;strokeColor=none;fontSize=16;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="1236.0" y="226.0" width="96" height="26" as="geometry" />
-        </mxCell>
-        <mxCell id="e22" parent="1" source="j" target="i" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="e26" parent="1" source="f" target="g" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;exitX=0.935;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e23" parent="1" source="i" target="h" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=0;exitY=0.5;entryX=1;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="e27" parent="1" source="g" target="h" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="e24" parent="1" source="e" target="h" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;">
+        <mxCell id="e28" parent="1" source="h" target="m" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l29" value="예" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;strokeColor=none;fontSize=16;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="687.0" y="406.5" width="86" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e30" parent="1" source="k" target="l" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;exitX=0.935;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e31" parent="1" source="l" target="n" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=1;entryX=0.5;entryY=1;exitPerimeter=0;entryPerimeter=0;">
           <mxGeometry relative="1" as="geometry">
             <Array as="points">
-              <mxPoint x="1347" y="156" />
-              <mxPoint x="1347" y="384" />
-              <mxPoint x="680" y="384" />
+              <mxPoint x="405" y="594" />
+              <mxPoint x="955" y="594" />
             </Array>
           </mxGeometry>
         </mxCell>
-        <mxCell id="l25" value="만료" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;strokeColor=none;fontSize=16;fontStyle=0;" parent="1" vertex="1">
-          <mxGeometry x="1054.0" y="351.0" width="68" height="26" as="geometry" />
+        <mxCell id="l32" value="쿠키 삭제 · 303 → /login" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;strokeColor=none;fontSize=16;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="557.5" y="559.0" width="245" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e33" parent="1" source="h" target="n" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="817" y="332" />
+              <mxPoint x="817" y="421" />
+              <mxPoint x="955" y="421" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l34" value="아니요" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;strokeColor=none;fontSize=16;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="834.0" y="386.0" width="70" height="26" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
