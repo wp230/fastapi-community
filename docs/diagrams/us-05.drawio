@@ -1,0 +1,62 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net">
+  <diagram name="US-05   /   민수가 글을 숨긴 뒤 다시 공개하거나 삭제하는 과정" id="us-05">
+    <mxGraphModel grid="0" page="1" pageWidth="1360" pageHeight="405" background="#111214">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="frame" value="" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=0;" parent="1" vertex="1">
+          <mxGeometry x="2.0" y="2.0" width="1356" height="401" as="geometry" />
+        </mxCell>
+        <mxCell id="title" value="US-05   /   민수가 글을 숨긴 뒤 다시 공개하거나 삭제하는 과정" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=0;fontSize=25;" parent="1" vertex="1">
+          <mxGeometry x="2.0" y="2.0" width="1356" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="a" value="민수가 공개 글에서&#10;비공개로 전환" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=1;arcSize=50;absoluteArcSize=1;" parent="1" vertex="1">
+          <mxGeometry x="24.0" y="118.0" width="212" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="b" value="유나가 기존 주소로&#10;다시 접속" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=1;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="299.0" y="118.0" width="212" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="c" value="글을 찾을 수&#10;없다는 안내" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=1;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="574.0" y="118.0" width="212" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="d" value="민수가 다시&#10;공유하나요?" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;shape=rhombus;" parent="1" vertex="1">
+          <mxGeometry x="850.0" y="93.0" width="210" height="126" as="geometry" />
+        </mxCell>
+        <mxCell id="e" value="재공개 후 유나가&#10;기존 댓글 확인" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=1;arcSize=14;strokeWidth=2.8;fillColor=#26282c;fontSize=21;" parent="1" vertex="1">
+          <mxGeometry x="1124.0" y="118.0" width="212" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="i" value="민수만 글 조회&#10;댓글은 숨김" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=1;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="849.0" y="284.0" width="212" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="j" value="필요하면 민수가&#10;글과 댓글 함께 삭제" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;rounded=1;arcSize=15;" parent="1" vertex="1">
+          <mxGeometry x="1124.0" y="284.0" width="212" height="76" as="geometry" />
+        </mxCell>
+        <mxCell id="e11" parent="1" source="a" target="b" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e12" parent="1" source="b" target="c" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e13" parent="1" source="c" target="d" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e14" parent="1" source="d" target="e" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l15" value="예" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;strokeColor=none;fontSize=16;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="1061.5" y="121.0" width="62" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e16" parent="1" source="d" target="i" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=0.5;exitY=1;entryX=0.5;entryY=0;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="l17" value="아니요" style="strokeWidth=1.65;strokeColor=#eceef2;fillColor=#111214;fontColor=#ffffff;fontFamily=Malgun Gothic;fontSize=18;fontStyle=1;align=center;verticalAlign=middle;whiteSpace=wrap;html=0;strokeColor=none;fontSize=16;fontStyle=0;" parent="1" vertex="1">
+          <mxGeometry x="961.0" y="226.0" width="96" height="26" as="geometry" />
+        </mxCell>
+        <mxCell id="e18" parent="1" source="i" target="j" edge="1" style="edgeStyle=none;rounded=0;strokeColor=#e1e3e7;strokeWidth=1.7;endArrow=block;endFill=1;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;exitPerimeter=0;entryPerimeter=0;">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
