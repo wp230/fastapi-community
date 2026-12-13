@@ -2,20 +2,27 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{% block title %}개발 학습 기록{% endblock %} · DevLog</title>
+<title>{% block title %}함께 쓰는 개발 기록{% endblock %} · DevLog Community</title>
 <link rel="icon" href="/static/logo.svg"><link rel="stylesheet" href="/static/style.css">
 <script src="/static/main.js" defer></script>
 </head>
 <body>
+{% macro token() %}<input type="hidden" name="csrf" value="{{csrf}}">{% endmacro %}
 <header><nav class="wrap">
 <a class="brand" href="/"><img src="/static/logo.svg" alt="" width="35">DevLog</a>
-<a class="tab" {% if request.url.path=='/' %}aria-current="page"{% endif %} href="/">홈</a>
-<a class="tab" {% if request.url.path.startswith('/posts') %}aria-current="page"{% endif %} href="/posts">전체 기록</a>
-<a class="btn" href="/posts/new"><span aria-hidden="true">＋</span> 새 기록</a>
+{% if user %}
+<a class="tab" {% if request.url.path.startswith('/posts') %}aria-current="page"{% endif %} href="/posts">커뮤니티</a>
+<a class="tab" {% if request.url.path=='/me' %}aria-current="page"{% endif %} href="/me">내 기록</a>
+<a class="btn" href="/posts/new">＋ 새 기록</a>
+<details class="account"><summary aria-label="내 계정"><span class="avatar">{{user.nickname[0]}}</span><span>{{user.nickname}} 님 ▾</span></summary>
+<div><a href="/users/{{user.id}}">내 공개 프로필</a>
+<form method="post" action="/logout">{{token()}}<button>로그아웃</button></form></div></details>
+{% else %}
+<a class="loginlink" href="/login">로그인</a><a class="btn signup" href="/signup">회원가입</a>
+{% endif %}
 </nav></header>
 <main class="wrap">
-{% set notice = {'created':'기록을 저장했습니다.', 'edited':'기록을 수정했습니다.', 'deleted':'기록을 삭제했습니다.'}.get(request.query_params.get('done')) %}
-{% if notice %}<div role="status">{{ notice }}</div>{% endif %}
+{% set notice = {'created':'비공개로 저장했습니다.', 'edited':'기록을 수정했습니다.', 'deleted':'기록을 삭제했습니다.', 'login':'로그인했습니다.', 'logout':'로그아웃했습니다.', 'signup':'가입을 마쳤습니다. 로그인해 주세요.', 'required':'먼저 로그인해 주세요.', 'public':'회원에게 공개했습니다.', 'private':'비공개로 전환했습니다.'}.get(request.query_params.get('done')) %}
+{% if notice %}<div role="status">{{notice}}</div>{% endif %}
 {% block body %}{% endblock %}
-</main>
-</body></html>
+</main></body></html>

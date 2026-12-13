@@ -91,3 +91,67 @@ time{font-size:12px}
 .filters input{flex-basis:100%}.filters select{flex:1}
 h1{font-size:26px}.dates{font-size:12px}
 }
+.loginlink{margin-left:auto;font-weight:700;font-size:15px}
+nav .signup{margin-left:0}
+.account{position:relative}
+summary{cursor:pointer;font-size:14px}
+.account summary{display:flex;align-items:center;gap:9px;font-weight:600}
+.avatar{border-radius:50%;width:34px;line-height:34px;background:#dce8ff;color:#1945c1;text-align:center}
+.account div{position:absolute;right:0;top:48px;background:white;box-shadow:0 10px 35px #14254720;padding:10px;border:1px solid var(--line);width:162px;border-radius:14px;z-index:2}
+.account a,.account button{padding:9px;display:block;font-size:15px}
+.welcome{margin-top:22px;padding:58px 52px;background-size:62% auto}
+.welcome h1{font-size:clamp(36px,4vw,54px)}
+.intro{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin:52px 0}
+.intro div{border-top:2px solid var(--blue);padding:18px 0}
+.intro b{font-size:19px}
+.intro p,.editor p{font-size:15px;color:var(--muted);margin-top:8px}
+.access{margin:28px auto;display:grid;grid-template-columns:1fr 1fr;align-items:stretch;max-width:910px;gap:9%}
+.access .hero{background-size:110% auto;min-height:500px}
+.access h1{font-size:36px}
+.access form{align-self:center;padding:25px 10px}
+.access .btn{margin:28px 0 15px;width:100%;padding:14px}
+.access p{text-align:center}
+.access a,.dates a,.reply a{color:var(--blue);font-weight:600}
+.editor [role=alert]{color:#b62538}
+.banner{padding:35px 40px}
+.banner h1{font-size:34px;margin:10px 0 6px}
+.filters{margin-top:18px}
+.byline{font-size:13px;color:#60708c;margin-top:6px}
+.meta form{margin-left:auto}
+.outline{border:1px solid #bacaf4;color:var(--blue);padding:6px 14px;border-radius:8px;font-weight:bold}
+.content{min-height:170px}
+#comments{margin-top:36px}
+.reply{padding:20px 0;border-bottom:1px solid var(--line)}
+.reply p{margin-top:8px;overflow-wrap:anywhere;white-space:pre-wrap}
+.reply summary{color:var(--muted);margin:10px 0}
+.composer{display:flex;gap:12px;margin-top:24px;align-items:center}
+.composer button{flex-shrink:0}
+@media(max-width:850px){
+header nav{gap:16px}.account summary span+span{display:none}
+.access{grid-template-columns:1fr;max-width:440px;margin:0;gap:10px}
+.access .hero{min-height:0;padding:22px;background-size:48% auto}
+.access h1{font-size:26px}
+.access .label{display:none}
+}
+@media(max-width:720px){
+header nav{gap:11px}
+header .tab,nav .btn{font-size:13px}
+nav .btn{padding:8px 9px}
+.brand{font-size:18px}.brand img{width:26px}
+.banner,.welcome{padding:24px 20px 34%;background-size:75% auto}
+.banner h1{font-size:25px}.welcome h1{font-size:32px}
+.welcome p{max-width:95%}
+.intro{grid-template-columns:1fr;gap:0;margin-top:24px}
+.filters select{flex:1;width:0;padding:6px}
+.row{grid-template-columns:auto 1fr}
+.summary{grid-column:2}.row .tag{display:none}
+.meta{gap:5px}.dates a{display:block}
+}
+@media(max-width:390px){.brand{font-size:0;gap:0}.brand img{width:28px}}
+@media(max-width:720px){
+.banner,.welcome{padding-bottom:43%}
+.access{margin:auto}
+.byline{white-space:normal}
+}
+.account summary span+span{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.heading,.dates{overflow-wrap:anywhere}

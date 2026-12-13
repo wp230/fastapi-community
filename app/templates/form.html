@@ -3,7 +3,7 @@
 {% block title %}{{heading}}{% endblock %}
 {% block body %}
 <form class="editor narrow" method="post" action="{{ '/posts/' ~ post.id ~ '/edit' if post.id else '/posts' }}">
-<h1>{{heading}}</h1>
+{{token()}}<h1>{{heading}}</h1>{% if not post.id %}<p>처음에는 비공개로 저장됩니다.</p>{% endif %}
 {% if error %}<p role="alert">{{error}}</p>{% endif %}
 <label>제목<input name="title" required maxlength="100" placeholder="어떤 내용을 배웠나요?" value="{{post.title}}"></label>
 <label>카테고리<select name="category" required><option value="">선택하세요</option>

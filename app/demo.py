@@ -1,4 +1,4 @@
-"""빈 게시판에서만 실행하는 선택형 데모."""
+"""빈 커뮤니티에서만 실행하는 선택형 데모."""
 
 from datetime import timedelta
 from sqlalchemy import select
@@ -41,22 +41,39 @@ EXAMPLES = [
 
 
 def seed():
+    from app.auth.security import password_hash
+    from app.models.post import User, Comment
+
     Base.metadata.create_all(engine)
     with Session(engine) as db:
-        if db.scalar(select(Post.id).limit(1)):
-            print("기존 기록이 있어 예시를 추가하지 않습니다.")
+        if db.scalar(select(User.id).limit(1)):
+            print("가입된 회원이 있어 예시를 추가하지 않습니다.")
             return
+        a, b = [
+            User(
+                username=name, nickname=nick, password_hash=password_hash("Devlog!2026")
+            )
+            for name, nick in (("minsu", "민수"), ("yuna", "유나"))
+        ]
         for i, (category, title, content) in enumerate(EXAMPLES):
             date = now_kst() - timedelta(days=i)
-            db.add(
-                Post(
-                    title=title,
-                    content=content,
-                    category=category,
-                    created_at=date,
-                    updated_at=date,
-                )
+            post = Post(
+                author=a if i % 2 == 0 else b,
+                public=i != 4,
+                category=category,
+                title=title,
+                content=content,
+                created_at=date,
+                updated_at=date,
             )
+            db.add(post)
+            if not i:
+                post.comments.append(
+                    Comment(
+                        author=b,
+                        content="개발자 도구에서 303 다음에 GET이 오는 걸 확인했어요.",
+                    )
+                )
         db.commit()
 
 
