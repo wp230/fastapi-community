@@ -7,6 +7,10 @@ class PostRepository:
     def __init__(self, db: Session):
         self.db = db
 
+    def lock_for_comment(self):
+        # 공개 범위 확인과 댓글 저장 사이에 글이 비공개로 바뀌지 않게 한다.
+        self.db.connection().exec_driver_sql("BEGIN IMMEDIATE")
+
     def get(self, model, number):
         if not 0 < number < 2**63:
             return None

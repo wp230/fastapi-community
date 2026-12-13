@@ -148,3 +148,10 @@ nav .btn{padding:8px 9px}
 .meta{gap:5px}.dates a{display:block}
 }
 @media(max-width:390px){.brand{font-size:0;gap:0}.brand img{width:28px}}
+@media(max-width:720px){
+.banner,.welcome{padding-bottom:43%}
+.access{margin:auto}
+.byline{white-space:normal}
+}
+.account summary span+span{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.heading,.dates{overflow-wrap:anywhere}

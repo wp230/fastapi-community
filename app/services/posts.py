@@ -78,6 +78,7 @@ class Community:
         self.repo.delete(self.owned(number))
 
     def comment(self, post_id, content, comment_id=None):
+        self.repo.lock_for_comment()
         post = self.repo.get(Post, post_id)
         if not post or not post.public:
             raise Problem()

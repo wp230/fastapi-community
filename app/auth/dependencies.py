@@ -1,3 +1,4 @@
+from dataclasses import dataclass
 from typing import Annotated
 from fastapi import Depends, Request
 from sqlalchemy.orm import Session
@@ -10,10 +11,18 @@ from app.database import get_db
 DB = Annotated[Session, Depends(get_db)]
 
 
+@dataclass(frozen=True)
+class Viewer:
+    id: int
+    username: str
+    nickname: str
+
+
 def optional_user(request: Request, db: DB):
     token = request.cookies.get("sid")
-    request.state.user = Accounts(db).active(digest(token)) if token else None
-    return request.state.user
+    user = Accounts(db).active(digest(token)) if token else None
+    request.state.user = Viewer(user.id, user.username, user.nickname) if user else None
+    return user
 
 
 def current_user(user: User | None = Depends(optional_user)):
