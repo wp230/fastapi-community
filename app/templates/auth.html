@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% set heading='회원가입' if signup else '로그인' %}
+{% block title %}{{heading}}{% endblock %}
+{% block body %}
+<section class="access">
+<div class="hero"><div class="label">DEVLOG / COMMUNITY</div><h1>기록은 차곡차곡<span>.</span><br>배움은 함께<span>.</span></h1></div>
+<form class="editor" method="post" action="{{request.url.path}}">
+{{token()}}<h1>{{heading}}</h1>
+{% if error %}<p role="alert">{{error}}</p>{% endif %}
+<label>아이디<input name="username" autocomplete="username" required maxlength="24" placeholder="{{'영문, 숫자, 밑줄 3~24자' if signup else '아이디 입력'}}" value="{{username}}"></label>
+{% if signup %}<label>닉네임<input name="nickname" required maxlength="16" placeholder="최대 16자" value="{{nickname}}"></label>{% endif %}
+<label>비밀번호<input type="password" name="password" autocomplete="{{'new-password' if signup else 'current-password'}}" placeholder="{{'8자 이상, 최대 72바이트' if signup else '비밀번호 입력'}}" required></label>
+<button class="btn">{{heading}}</button>
+<p>{{'이미 계정이 있나요?' if signup else '처음 방문하셨나요?'}} <a href="{{'/login' if signup else '/signup'}}">{{'로그인' if signup else '회원가입'}}</a></p>
+</form></section>
+{% endblock %}

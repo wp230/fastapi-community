@@ -1,15 +1,13 @@
 <div class="rows">
-{% for post in posts %}
+{% for post,count in rows %}
 <a class="row" href="/posts/{{post.id}}">
 <span class="icon c{{categories.index(post.category)}}" aria-hidden="true">{{ ('Py','{ }','DB','>_','⑂','ƒ','…')[categories.index(post.category)] }}</span>
-<div class="summary"><strong>{{post.title}}</strong><p>{{post.content[:140]}}</p></div>
+<div class="summary"><strong>{{post.title}}</strong><p>{{post.content[:140]}}</p>
+<div class="byline">{{post.author.nickname}} · {{post.created_at.strftime('%Y.%m.%d')}} · {{'댓글 ' ~ count if post.public else '비공개'}}</div></div>
 <span class="tag c{{categories.index(post.category)}}">{{post.category}}</span>
-<time>{{post.created_at.strftime('%Y.%m.%d')}}</time><span class="arrow">›</span>
+<span class="arrow">›</span>
 </a>
 {% else %}
-<div class="empty">
-{% if q or category %}<h2>조건에 맞는 기록이 없습니다.</h2><a href="/posts">검색 초기화</a>
-{% else %}<h2>아직 기록이 없습니다.</h2><a href="/posts/new">첫 기록 작성하기 →</a>{% endif %}
-</div>
+<div class="empty"><h2>표시할 기록이 없습니다.</h2><a href="/posts/new">새 기록 작성하기 →</a></div>
 {% endfor %}
 </div>

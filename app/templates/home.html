@@ -1,11 +1,10 @@
 {% extends 'base.html' %}
 {% block body %}
-<section class="hero">
-<div class="label">DEVLOG / LEARNING JOURNAL</div>
-<h1>오늘의 배움을 기록하세요<span>.</span></h1>
-<p>개발하며 배운 개념과 문제를 해결한 과정을 한곳에 모아보세요.</p>
-<a class="btn" href="/posts/new">기록 작성하기　↗</a>
+<section class="hero welcome">
+<div class="label">DEVLOG / COMMUNITY</div>
+<h1>오늘 배운 것부터<br>함께 나눠보세요<span>.</span></h1>
+<p>혼자 쓰던 개발 노트를 공개하고<br>다른 개발자와 댓글로 이야기를 나눠보세요.</p>
+<a class="btn" href="/signup">회원가입하고 시작하기　↗</a>
 </section>
-<div class="heading"><h2>최근 기록</h2><a href="/posts">전체 보기　→</a></div>
-{% include 'rows.html' %}
+<div class="intro"><div><b>내 기록</b><p>처음 쓴 글은 나만 볼 수 있어요.</p></div><div><b>커뮤니티</b><p>함께 읽고 싶은 글만 회원에게 공개하세요.</p></div><div><b>댓글</b><p>같은 문제를 푼 다른 방법을 나눠보세요.</p></div></div>
 {% endblock %}

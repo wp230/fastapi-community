@@ -1,95 +1,144 @@
 from typing import Annotated
-
-from fastapi import APIRouter, Depends, Form, Request
-from fastapi.responses import RedirectResponse
-from fastapi.templating import Jinja2Templates
-from sqlalchemy.orm import Session
-
-from app.database import ROOT, get_db
+from fastapi import APIRouter, Depends, Request, Form
+from app.auth.dependencies import DB, Member
+from app.auth.security import check_csrf
 from app.repositories.posts import PostRepository
-from app.services.posts import CATEGORIES, PostService
+from app.services.posts import Community
+from app.routers.views import screen, go
 
 router = APIRouter()
-templates = Jinja2Templates(directory=ROOT / "templates")
-templates.env.globals["categories"] = CATEGORIES
 
 
-def service(db: Session = Depends(get_db)):
-    return PostService(PostRepository(db))
+def service(db: DB, user: Member):
+    return Community(PostRepository(db), user)
 
 
-Posts = Annotated[PostService, Depends(service)]
-
-
-def screen(request, name, status=200, **context):
-    return templates.TemplateResponse(
-        request=request, name=name + ".html", context=context, status_code=status
-    )
-
-
-@router.get("/")
-def home(request: Request, posts: Posts):
-    return screen(request, "home", **posts.listing(limit=5))
+Board = Annotated[Community, Depends(service)]
+Checked = Annotated[None, Depends(check_csrf)]
 
 
 @router.get("/posts")
-def listing(
-    request: Request, posts: Posts, q: str = "", category: str = "", page: int = 1
+def feed(
+    request: Request, board: Board, q: str = "", category: str = "", page: int = 1
+):
+    return screen(request, "list", **board.listing(q, category, page, "feed"))
+
+
+@router.get("/me")
+def mine(
+    request: Request,
+    board: Board,
+    q: str = "",
+    category: str = "",
+    page: int = 1,
+    visibility: str = "all",
 ):
     return screen(
-        request, "list", q=q, category=category, **posts.listing(q, category, page)
+        request,
+        "list",
+        **board.listing(q, category, page, "mine", visibility=visibility),
     )
 
 
+@router.get("/users/{uid:int}")
+def profile(
+    request: Request,
+    board: Board,
+    uid: int,
+    q: str = "",
+    category: str = "",
+    page: int = 1,
+):
+    return screen(request, "list", **board.listing(q, category, page, "profile", uid))
+
+
 @router.get("/posts/new")
-def create_form(request: Request):
+def new(request: Request, board: Board):
     return screen(request, "form", post={})
 
 
-@router.get("/posts/{post_id:int}")
-def detail(request: Request, posts: Posts, post_id: int):
-    return screen(request, "detail", post=posts.detail(post_id))
+@router.get("/posts/{pid:int}")
+def detail(request: Request, board: Board, pid: int):
+    return screen(request, "detail", post=board.detail(pid))
 
 
-@router.get("/posts/{post_id:int}/edit")
-def edit_form(request: Request, posts: Posts, post_id: int):
-    return screen(request, "form", post=posts.detail(post_id))
+@router.get("/posts/{pid:int}/edit")
+def edit(request: Request, board: Board, pid: int):
+    return screen(request, "form", post=board.owned(pid))
 
 
-def submit(request, posts, title, content, category, post_id=None):
+def submit(request, board, pid, title, category, content):
     try:
-        saved = posts.save(title, content, category, post_id)
+        post = board.save(pid, title, category, content)
     except ValueError as error:
-        values = dict(id=post_id, title=title, content=content, category=category)
-        return screen(request, "form", 422, post=values, error=str(error))
-    state = "edited" if post_id else "created"
-    return RedirectResponse(f"/posts/{saved}?done={state}", status_code=303)
+        return screen(
+            request,
+            "form",
+            422,
+            post=dict(id=pid, title=title, category=category, content=content),
+            error=str(error),
+        )
+    return go(f"/posts/{post.id}?done=" + ("edited" if pid else "created"))
 
 
 @router.post("/posts")
 def create(
     request: Request,
-    posts: Posts,
+    board: Board,
+    checked: Checked,
     title: str = Form(""),
-    content: str = Form(""),
     category: str = Form(""),
+    content: str = Form(""),
 ):
-    return submit(request, posts, title, content, category)
+    return submit(request, board, None, title, category, content)
 
 
-@router.post("/posts/{post_id:int}/edit")
-def edit(
+@router.post("/posts/{pid:int}/edit")
+def update(
     request: Request,
-    posts: Posts,
-    post_id: int,
+    board: Board,
+    checked: Checked,
+    pid: int,
     title: str = Form(""),
-    content: str = Form(""),
     category: str = Form(""),
+    content: str = Form(""),
 ):
-    return submit(request, posts, title, content, category, post_id)
+    return submit(request, board, pid, title, category, content)
 
 
-@router.post("/posts/{post_id:int}/delete")
-def delete(posts: Posts, post_id: int):
-    posts.delete(post_id)
-    return RedirectResponse("/posts?done=deleted", status_code=303)
+@router.post("/posts/{pid:int}/publish")
+def publish(board: Board, checked: Checked, pid: int):
+    board.visibility(pid, True)
+    return go(f"/posts/{pid}?done=public")
+
+
+@router.post("/posts/{pid:int}/private")
+def hide(board: Board, checked: Checked, pid: int):
+    board.visibility(pid, False)
+    return go(f"/posts/{pid}?done=private")
+
+
+@router.post("/posts/{pid:int}/delete")
+def delete(board: Board, checked: Checked, pid: int):
+    board.delete(pid)
+    return go("/me?done=deleted")
+
+
+@router.post("/posts/{pid:int}/comments")
+def comment(board: Board, checked: Checked, pid: int, content: str = Form("")):
+    board.comment(pid, content)
+    return go(f"/posts/{pid}#comments")
+
+
+@router.post("/posts/{pid:int}/comments/{cid:int}/edit")
+def edit_comment(
+    board: Board, checked: Checked, pid: int, cid: int, content: str = Form("")
+):
+    board.comment(pid, content, cid)
+    return go(f"/posts/{pid}#comments")
+
+
+@router.post("/posts/{pid:int}/comments/{cid:int}/delete")
+def delete_comment(board: Board, checked: Checked, pid: int, cid: int):
+    board.comment(pid, None, cid)
+    return go(f"/posts/{pid}#comments")

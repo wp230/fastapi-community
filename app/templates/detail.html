@@ -1,15 +1,37 @@
 {% extends 'base.html' %}
 {% block title %}{{post.title}}{% endblock %}
 {% block body %}
+{% set owner=user.id==post.author_id %}
 <article class="narrow">
-<a href="/posts">← 전체 기록</a>
-<div class="meta"><span class="tag c{{categories.index(post.category)}}">{{post.category}}</span> #{{post.id}}</div>
+<a href="{{'/me' if owner else '/posts'}}">← {{'내 기록' if owner else '커뮤니티'}}</a>
+<div class="meta"><span class="tag c{{categories.index(post.category)}}">{{post.category}}</span> #{{post.id}} · {{'회원 공개' if post.public else '비공개'}}
+{% if owner %}<form method="post" action="/posts/{{post.id}}/{{'private' if post.public else 'publish'}}">{{token()}}<button class="outline">{{'비공개로 전환' if post.public else '공개하기'}}</button></form>{% endif %}</div>
 <h1>{{post.title}}</h1>
-<p class="dates">작성 {{post.created_at.strftime('%Y.%m.%d %H:%M')}}　 수정 {{post.updated_at.strftime('%Y.%m.%d %H:%M')}}</p>
+<p class="dates"><a href="/users/{{post.author_id}}">{{post.author.nickname}} @{{post.author.username}}</a>　작성 {{post.created_at.strftime('%Y.%m.%d %H:%M')}}　 수정 {{post.updated_at.strftime('%Y.%m.%d %H:%M')}}</p>
 <div class="content">{{post.content}}</div>
+{% if owner %}
 <div class="actions"><button class="danger" id="remove">삭제</button><a class="btn" href="/posts/{{post.id}}/edit">수정</a></div>
-<dialog aria-labelledby="confirm"><h2 id="confirm">이 기록을 삭제할까요?</h2><p>삭제한 기록은 복구할 수 없습니다.</p>
-<form class="actions" action="/posts/{{post.id}}/delete" method="post">
+<dialog aria-labelledby="confirm"><h2 id="confirm">기록과 댓글을 삭제할까요?</h2><p>삭제한 기록과 댓글은 복구할 수 없습니다.</p>
+<form class="actions" action="/posts/{{post.id}}/delete" method="post">{{token()}}
 <button type="button" autofocus id="cancel">취소</button><button class="btn red">삭제하기</button>
-</form></dialog></article>
+</form></dialog>
+{% endif %}
+{% if post.public %}
+<section id="comments"><h2>댓글 <small>{{post.comments|length}}</small></h2>
+{% for c in post.comments %}
+<div class="reply">
+<a href="/users/{{c.author_id}}">{{c.author.nickname}}</a> <time>{{c.created_at.strftime('%m.%d %H:%M')}}</time>
+<p>{{c.content}}</p>
+{% if user.id==c.author_id %}
+<details><summary>댓글 관리</summary>
+<form method="post" action="/posts/{{post.id}}/comments/{{c.id}}/edit">{{token()}}
+<textarea aria-label="댓글 수정" name="content" maxlength="1000" required>{{c.content}}</textarea>
+<div class="actions"><button class="danger" formaction="/posts/{{post.id}}/comments/{{c.id}}/delete" formnovalidate>댓글 삭제</button><button class="btn">수정 저장</button></div>
+</form></details>
+{% endif %}</div>
+{% endfor %}
+<form class="composer" action="/posts/{{post.id}}/comments" method="post">{{token()}}
+<textarea name="content" required maxlength="1000" placeholder="댓글을 남겨보세요." aria-label="새 댓글"></textarea><button class="btn">등록</button></form>
+</section>{% endif %}
+</article>
 {% endblock %}
